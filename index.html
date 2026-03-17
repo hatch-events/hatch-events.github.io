@@ -45,7 +45,7 @@
 
   /* ── TOP BAR ── */
   .topbar {
-    padding: 20px 40px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -70,10 +70,13 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 80px 40px 60px;
+    padding: 40px 20px 40px;
     max-width: 900px;
     margin: 0 auto;
     width: 100%;
+  }
+  @media (min-width: 600px) {
+    .main { padding: 80px 40px 60px; }
   }
 
   /* ── EYEBROW ── */
@@ -101,7 +104,7 @@
   }
   .h-solid {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(80px, 14vw, 160px);
+    font-size: clamp(56px, 18vw, 160px);
     color: var(--cream);
     line-height: 0.85;
     letter-spacing: -2px;
@@ -109,7 +112,7 @@
   }
   .h-outline {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(80px, 14vw, 160px);
+    font-size: clamp(56px, 18vw, 160px);
     color: transparent;
     -webkit-text-stroke: 1.5px #444;
     line-height: 0.85;
@@ -118,7 +121,7 @@
   }
   .h-italic {
     font-family: 'Libre Baskerville', serif;
-    font-size: clamp(28px, 5vw, 56px);
+    font-size: clamp(18px, 5vw, 56px);
     color: transparent;
     -webkit-text-stroke: 1px #444;
     line-height: 1;
@@ -129,7 +132,7 @@
   }
   .h-red {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(80px, 14vw, 160px);
+    font-size: clamp(56px, 18vw, 160px);
     color: var(--red);
     line-height: 0.85;
     letter-spacing: -2px;
@@ -220,9 +223,9 @@
     background: var(--red);
     border: none;
     cursor: pointer;
-    padding: 18px 28px;
+    padding: 18px 20px;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
+    font-size: 16px;
     color: var(--cream);
     letter-spacing: 2px;
     transition: background 0.2s, color 0.2s;
@@ -269,7 +272,7 @@
 
   /* ── BOTTOM BAR ── */
   .bottombar {
-    padding: 20px 40px;
+    padding: 16px 20px;
     border-top: 1px solid var(--grey-dark);
     display: flex;
     justify-content: space-between;
@@ -390,7 +393,7 @@
 
   <!-- BOTTOM BAR -->
   <div class="bottombar">
-    <span class="bottombar-left">Aarhus · SDU · CBS</span>
+    <span class="bottombar-left"></span>
     <span class="bottombar-right">Vol. I — Physical Event</span>
   </div>
 
