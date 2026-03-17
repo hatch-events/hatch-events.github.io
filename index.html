@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Real Energy — Get Your Invite</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0e0e0e;
+    --cream: #e8e0d0;
+    --red: #c0392b;
+    --grey-dark: #2a2a2a;
+    --grey-mid: #888;
+    --grey-light: #aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--grey-dark);
+  }
+  .topbar-left {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+  }
+  .topbar-right {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ── EYEBROW ── */
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  /* ── HEADLINE ── */
+  .headline {
+    margin-bottom: 40px;
+  }
+  .h-solid {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 160px);
+    color: var(--cream);
+    line-height: 0.85;
+    letter-spacing: -2px;
+    display: block;
+  }
+  .h-outline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 160px);
+    color: transparent;
+    -webkit-text-stroke: 1.5px #444;
+    line-height: 0.85;
+    letter-spacing: -2px;
+    display: block;
+  }
+  .h-italic {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(28px, 5vw, 56px);
+    color: transparent;
+    -webkit-text-stroke: 1px #444;
+    line-height: 1;
+    letter-spacing: 2px;
+    display: block;
+    font-style: italic;
+    margin-top: -6px;
+  }
+  .h-red {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 160px);
+    color: var(--red);
+    line-height: 0.85;
+    letter-spacing: -2px;
+    display: block;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--grey-dark);
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .divider::after {
+    content: '●';
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    color: var(--red);
+    font-size: 8px;
+  }
+
+  /* ── BODY COPY ── */
+  .body-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 52px;
+  }
+  @media (max-width: 600px) {
+    .body-row { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .body-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .body-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--grey-light);
+    font-style: italic;
+  }
+  .body-mono {
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--grey-mid);
+  }
+
+  /* ── FORM ── */
+  .form-section {}
+  .form-label {
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .input-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--grey-dark);
+    transition: border-color 0.2s;
+  }
+  .input-row:focus-within {
+    border-color: var(--cream);
+  }
+  .email-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 18px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+  }
+  .email-input::placeholder {
+    color: var(--grey-dark);
+    letter-spacing: 1px;
+  }
+  .submit-btn {
+    background: var(--red);
+    border: none;
+    cursor: pointer;
+    padding: 18px 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .submit-btn:hover {
+    background: var(--cream);
+    color: var(--bg);
+  }
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-note {
+    font-size: 8px;
+    color: var(--grey-dark);
+    letter-spacing: 2px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-msg {
+    display: none;
+    padding: 20px;
+    border: 1px solid var(--grey-dark);
+    border-left: 3px solid var(--red);
+  }
+  .success-msg .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--cream);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .success-msg .s-sub {
+    font-size: 10px;
+    color: var(--grey-mid);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── BOTTOM BAR ── */
+  .bottombar {
+    padding: 20px 40px;
+    border-top: 1px solid var(--grey-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+  .bottombar-left {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-dark);
+  }
+  .bottombar-right {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-dark);
+  }
+
+  /* ── RED STRIP ── */
+  .red-strip {
+    background: var(--red);
+    padding: 8px 40px;
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative; z-index: 1;
+  }
+  .strip-inner {
+    display: inline-block;
+    animation: slide 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-left">Real Energy — Vol. I</span>
+    <span class="topbar-right">● Invite Only</span>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="eyebrow">Limited spots available</div>
+
+    <!-- HEADLINE -->
+    <div class="headline">
+      <span class="h-solid">NO</span>
+      <span class="h-italic">Pressure.</span>
+      <span class="h-outline">NO</span>
+      <span class="h-italic">Expectations.</span>
+      <span class="h-red">REAL ENERGY.</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BODY COPY -->
+    <div class="body-row">
+      <div>
+        <div class="body-label">What is this</div>
+        <p class="body-text">A passion-driven social space designed to connect students across different specialities.</p>
+      </div>
+      <div>
+        <div class="body-label">Who shows up</div>
+        <div class="body-mono">
+          ▶ Meet people outside your major<br>
+          ▶ Real connections, not networking<br>
+          ▶ Collaborations happen naturally
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-section">
+      <span class="form-label">Drop your email — we'll send you an invite</span>
+      <form id="waitlist-form" action="https://formspree.io/f/mvzwvlpv" method="POST">
+        <div class="input-row">
+          <input
+            class="email-input"
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          />
+          <button class="submit-btn" type="submit" id="submit-btn">
+            GET INVITE
+          </button>
+        </div>
+      </form>
+      <div class="success-msg" id="success-msg">
+        <div class="s-title">You're on the list.</div>
+        <div class="s-sub">We'll reach out when the invite drops. Stay close.</div>
+      </div>
+      <p class="form-note">No spam. No expectations. Just real energy.</p>
+    </div>
+
+  </div>
+
+  <!-- RED STRIP -->
+  <div class="red-strip">
+    <div class="strip-inner">
+      <span>Meet people outside your major &nbsp;→&nbsp; Real energy only &nbsp;→&nbsp; No pressure &nbsp;→&nbsp; No expectations &nbsp;→&nbsp; Meet people outside your major &nbsp;→&nbsp; Real energy only &nbsp;→&nbsp; No pressure &nbsp;→&nbsp; No expectations &nbsp;→&nbsp;&nbsp;</span>
+      <span>Meet people outside your major &nbsp;→&nbsp; Real energy only &nbsp;→&nbsp; No pressure &nbsp;→&nbsp; No expectations &nbsp;→&nbsp; Meet people outside your major &nbsp;→&nbsp; Real energy only &nbsp;→&nbsp; No pressure &nbsp;→&nbsp; No expectations &nbsp;→&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottombar">
+    <span class="bottombar-left">Aarhus · SDU · CBS</span>
+    <span class="bottombar-right">Vol. I — Physical Event</span>
+  </div>
+
+</div>
+
+<script>
+  const form = document.getElementById('waitlist-form');
+  const successMsg = document.getElementById('success-msg');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'SENDING...';
+
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'TRY AGAIN';
+      }
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'TRY AGAIN';
+    }
+  });
+</script>
+</body>
+</html>
